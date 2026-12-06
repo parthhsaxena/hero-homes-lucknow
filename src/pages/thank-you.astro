@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { siteConfig } from '../config/site';
+---
+
+<Layout
+  title="Thank You | Hero Homes Lucknow"
+  description="Thank you for your enquiry with Hero Homes Lucknow. Our representative will contact you shortly."
+>
+  <Header />
+
+  <main class="py-20 sm:py-28 bg-white text-gray-800 min-h-[70vh] flex items-center">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#141414] mb-4">
+        Thank You!
+      </h1>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed mb-8">
+        Your pre-launch enquiry for <strong class="text-[#141414]">{siteConfig.projectName}</strong> has been received. An authorised representative will reach out to you shortly via Call or WhatsApp with the cost sheet, floor plans, and official project details.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a
+          href="/"
+          class="inline-flex items-center justify-center gap-2 bg-[#c81429] hover:bg-[#a61021] text-white font-semibold px-7 py-3.5 rounded-lg transition-colors"
+        >
+          Back to Home
+        </a>
+        <a
+          href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent('Hi, I just submitted an enquiry for Hero Homes Lucknow and would like to know more.')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold px-7 py-3.5 rounded-lg transition-colors"
+        >
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

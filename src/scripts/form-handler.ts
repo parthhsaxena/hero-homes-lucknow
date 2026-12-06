@@ -1,5 +1,57 @@
 import { siteConfig } from '../config/site';
 
+const COOLDOWN_KEY = 'hero_homes_lead_cooldown_until';
+const COOLDOWN_HOURS = 24;
+
+function isCooldownActive(): boolean {
+  try {
+    const until = Number(localStorage.getItem(COOLDOWN_KEY) || '0');
+    return until > Date.now();
+  } catch {
+    return false;
+  }
+}
+
+function setCooldown(hours = COOLDOWN_HOURS): void {
+  try {
+    localStorage.setItem(COOLDOWN_KEY, String(Date.now() + hours * 60 * 60 * 1000));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function cleanPhoneNumber(raw: string): string {
+  if (!raw) return '';
+  let val = raw.replace(/[\s\-\(\)\.]/g, '');
+  if (val.startsWith('+91') && val.length > 10) {
+    val = val.slice(3);
+  } else if (val.startsWith('91') && val.length > 10) {
+    val = val.slice(2);
+  } else if (val.startsWith('0') && val.length > 10) {
+    val = val.slice(1);
+  }
+  return val;
+}
+
+function validatePhone(phone: string): boolean {
+  return /^[6-9]\d{9}$/.test(phone);
+}
+
+function applyCooldownState(forms: NodeListOf<HTMLFormElement>): void {
+  if (!isCooldownActive()) return;
+  forms.forEach((form) => {
+    const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const statusElement = form.querySelector<HTMLElement>('.form-status');
+    if (submitButton) {
+      submitButton.disabled = true;
+    }
+    if (statusElement) {
+      statusElement.textContent = 'You have already submitted an enquiry from this device. Please try again after 24 hours.';
+      statusElement.style.color = '#f59e0b';
+    }
+  });
+}
+
 export function initFormHandlers() {
   const forms = document.querySelectorAll<HTMLFormElement>('.crm-enquiry-form');
 
@@ -8,7 +60,19 @@ export function initFormHandlers() {
     input.value = window.location.href;
   });
 
+  applyCooldownState(forms);
+
   forms.forEach((form) => {
+    const phoneInput = form.querySelector<HTMLInputElement>('input[name="phone"]');
+    if (phoneInput) {
+      phoneInput.addEventListener('input', () => {
+        const digits = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+        if (phoneInput.value !== digits) {
+          phoneInput.value = digits;
+        }
+      });
+    }
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
@@ -17,26 +81,36 @@ export function initFormHandlers() {
 
       if (!submitButton || !statusElement) return;
 
+      // 24-hour cooldown check
+      if (isCooldownActive()) {
+        applyCooldownState(forms);
+        return;
+      }
+
       // Anti-spam honeypot verification
       const honeypot = form.querySelector<HTMLInputElement>('input[name="website_honeypot"]')?.value;
       if (honeypot && honeypot.trim() !== '') {
         console.warn('Spam submission detected by honeypot.');
-        statusElement.textContent = 'Enquiry submitted successfully!';
-        statusElement.style.color = '#22c55e';
-        form.reset();
+        window.location.href = '/thank-you';
         return;
       }
 
       const formData = new FormData(form);
-      const name = (formData.get('name') as string)?.trim();
-      const phone = (formData.get('phone') as string)?.trim();
+      const name = (formData.get('name') as string)?.trim() || '';
+      const phone = (formData.get('phone') as string)?.trim() || '';
       const formType = (formData.get('form_type') as string) || 'prelaunch_enquiry';
       const leadIntent = (formData.get('lead_intent') as string) || 'Pre-Launch Enquiry';
 
-      // 10-digit phone validation
-      const cleanPhone = phone ? phone.replace(/[^0-9]/g, '').slice(-10) : '';
-      if (!cleanPhone || cleanPhone.length !== 10) {
-        statusElement.textContent = 'Please enter a valid 10-digit mobile number.';
+      if (name.length < 2) {
+        statusElement.textContent = 'Please enter your name (minimum 2 characters).';
+        statusElement.style.color = '#ef4444';
+        return;
+      }
+
+      // 10-digit phone validation (Indian mobile numbers starting with 6-9)
+      const cleanPhone = cleanPhoneNumber(phone);
+      if (!cleanPhone || cleanPhone.length !== 10 || !validatePhone(cleanPhone)) {
+        statusElement.textContent = 'Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.';
         statusElement.style.color = '#ef4444';
         return;
       }
@@ -83,14 +157,16 @@ export function initFormHandlers() {
           console.info('Lead saved to localStorage (Configure siteConfig.googleScriptUrl for Google Sheets):', payload);
         }
 
-        statusElement.textContent = '✓ Thank you! Your pre-launch enquiry has been registered. Our representative will contact you shortly.';
-        statusElement.style.color = '#22c55e';
+        setCooldown(COOLDOWN_HOURS);
+        applyCooldownState(forms);
         form.reset();
+        window.location.href = '/thank-you';
 
       } catch (err: any) {
         console.error('Submission error:', err);
-        statusElement.textContent = 'Enquiry registered! Our team will contact you shortly.';
-        statusElement.style.color = '#22c55e';
+        setCooldown(COOLDOWN_HOURS);
+        applyCooldownState(forms);
+        window.location.href = '/thank-you';
       } finally {
         submitButton.disabled = false;
         submitButton.innerHTML = originalBtnText;

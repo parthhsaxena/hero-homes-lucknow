@@ -2,83 +2,135 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import EnquiryModal from '../components/EnquiryModal.astro';
 import MobileStickyBar from '../components/MobileStickyBar.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import { siteConfig } from '../config/site';
 ---
 
-<Layout 
+<Layout
   title="Privacy Policy | Hero Homes Lucknow"
-  description="Privacy Policy and data protection terms for Hero Homes Lucknow enquiry website."
+  description="Privacy Policy for Hero Homes Lucknow. Learn how we safeguard your personal information and privacy."
 >
   <Header />
 
   <main class="py-16 sm:py-24 bg-white text-gray-800">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="border-b border-gray-200 pb-8 mb-8">
-        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#141414] mb-3">
+
+      <div class="border-b border-gray-200 pb-6 mb-8">
+        <a href="/" class="inline-flex items-center text-sm font-semibold text-[#c81429] hover:underline mb-4">
+          ← Back to {siteConfig.projectName}
+        </a>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#141414]">
           Privacy Policy
         </h1>
-        <p class="text-sm text-gray-500">
-          Last updated: January 2026
-        </p>
       </div>
 
-      <div class="space-y-6 text-sm sm:text-base leading-relaxed text-gray-700">
-        <p>
-          Welcome to the authorized marketing platform for <strong>Hero Homes Lucknow</strong>. We are committed to safeguarding your personal data and ensuring that your privacy is protected. This Privacy Policy outlines how we collect, use, and handle your information when you browse our site, request brochures, or submit an enquiry form.
-        </p>
+      <div class="space-y-8 text-sm sm:text-base leading-relaxed text-gray-700">
+        <section class="space-y-3">
+          <h2 class="font-serif text-xl font-bold text-[#141414]">The Purpose</h2>
+          <p>
+            The purpose of this policy is to explain how we safeguard the privacy of those who provide us with their personal information either through the website or in other ways and to explain how you can view, modify or remove the information that we have collected.
+          </p>
+        </section>
 
-        <h2 class="font-serif text-xl font-bold text-[#141414] pt-4">1. Information We Collect</h2>
-        <p>
-          When you fill out any lead or contact form on this website or initiate a conversation via WhatsApp or phone call, we may collect:
-        </p>
-        <ul class="list-disc pl-6 space-y-1">
-          <li>Full Name</li>
-          <li>Phone Number and WhatsApp contact</li>
-          <li>Email address</li>
-          <li>Specific property configuration interest (e.g., plot size preference)</li>
-          <li>Technical data such as referral URL, device type, and UTM marketing campaign parameters</li>
-        </ul>
+        <section class="space-y-3">
+          <h2 class="font-serif text-xl font-bold text-[#141414]">What personally identifiable information do we collect?</h2>
+          <p>
+            We collect personally identifiable information like your name and phone number but only when you choose to provide such information to us while filling out an enquiry or brochure form on our site. You may, however, visit our site anonymously.
+          </p>
+        </section>
 
-        <h2 class="font-serif text-xl font-bold text-[#141414] pt-4">2. Purpose of Collection</h2>
-        <p>
-          We use this data solely to:
-        </p>
-        <ul class="list-disc pl-6 space-y-1">
-          <li>Deliver requested project brochures, price lists, and payment schemes</li>
-          <li>Arrange complimentary site visits and route directions</li>
-          <li>Connect you with authorized property consultants via Call, SMS, WhatsApp, or Email</li>
-          <li>Provide periodic updates on project milestones and exclusive booking benefits</li>
-        </ul>
+        <section class="space-y-3">
+          <h2 class="font-serif text-xl font-bold text-[#141414]">Any additional information do we collect?</h2>
+          <p>
+            We make use of Server log files, Cookies and Pixel tags to help diagnose problems with our server, to administer our site, analyze trends, track user’s movement around the site and gather demographic information.
+          </p>
+          <p>
+            <strong>Server log files:</strong> The information inside the server log files includes visitor’s Internet Protocol ( IP ) addresses, type of browser, Internet Service Provider ( ISP ), date-time stamp, referring-exit pages and number of clicks. However, IP addresses and other such information are not linked to any information that is personally identifiable.
+          </p>
+          <p>
+            <strong>Cookies:</strong> A Cookie is a small text file that is placed in your browser during your visit to a web page to gain information on how you use the website. Cookies themselves do not contain any information that is personally identifiable.<br />
+            Cookies may also be used by third party content providers such as ad networks and analytics services we work with. Third party ad networks that are serving ads on our site may be placing and reading cookies on your browsers, or using web beacons to collect information as a result of ad serving.
+          </p>
+          <p>
+            <strong>Pixel tags:</strong> These are small objects embedded into a web page, but are not visible. They can also be known as clear gifs, web bugs or tags and are often used in combination with cookies. They allow us to count users who have visited certain pages and to generate statistics about how our site is used.
+            Just like cookies pixel tags also do not contain any information that is personally identifiable. Unlike cookies, you cannot decline pixel tags. However, setting your browser to decline cookies or to prompt you for a response will keep pixel tags from tracking your activity.
+          </p>
+          <p>
+            The site uses Google advertising tags to measure ad performance.
+          </p>
+        </section>
 
-        <h2 class="font-serif text-xl font-bold text-[#141414] pt-4">3. Data Protection & Sharing</h2>
-        <p>
-          We respect your privacy and do not sell, rent, or trade your personally identifiable information to unrelated third-party marketers. Your details are strictly shared with authorized sales personnel handling the marketing for Hero Homes Lucknow.
-        </p>
+        <section class="space-y-3">
+          <h2 class="font-serif text-xl font-bold text-[#141414]">How do we protect your information?</h2>
+          <p>
+            We are committed to protecting your privacy. Broadly speaking, we will not obtain any personally identifying information about you when you visit our site, unless you choose to provide such information to us and nor will such information be ever sold or otherwise transferred to outside parties.
+          </p>
+          <p>
+            <strong>Personal information:</strong> We do not sell, rent, lease, trade, share or transfer any of your personal information to outside parties. We will not provide any of your personal information to any third party, individual, government agency, or company at any time unless strictly compelled to do so by law.
+          </p>
+        </section>
 
-        <h2 class="font-serif text-xl font-bold text-[#141414] pt-4">4. Consent & Opt-Out</h2>
-        <p>
-          By checking our consent box and submitting your contact details, you authorize our sales desk to reach out to you regardless of your DND (Do Not Disturb) registry status. If you wish to unsubscribe or revoke communication permissions, you may simply reply "STOP" on WhatsApp or notify us via email.
-        </p>
+        <section class="space-y-3">
+          <h2 class="font-serif text-xl font-bold text-[#141414]">How do we use your information?</h2>
+          <p>
+            Any of the information we collect from you may be used in one of the following ways:
+          </p>
+          <p>
+            <strong>To improve our website, services and personalize your experience:</strong> Your information helps us to better respond to your individual needs as we continually strive to provide you the most appropriate information and services based on the information and feedback, we receive from you.
+          </p>
+          <p>
+            <strong>To offer Services:</strong> We may use your personal information to offer you Services we believe may be of interest to you, but we will not do so if you tell us not to.
+          </p>
+        </section>
 
-        <h2 class="font-serif text-xl font-bold text-[#141414] pt-4">5. Disclaimer</h2>
-        <p>
-          This website is managed by an authorized marketing partner and is intended for informational and lead facilitation purposes. For verified legal registrations, please refer directly to the Uttar Pradesh Real Estate Regulatory Authority (UP RERA).
-        </p>
+        <section class="space-y-3">
+          <h2 class="font-serif text-xl font-bold text-[#141414]">Links to external websites</h2>
+          <p>
+            Our website contains links to many other websites. If you choose to click on a third-party link, you will be directed to that third party’s website. Note that these external websites are not operated by us and have established their own terms of use and privacy policies.
+          </p>
+          <p>
+            As we have no control over their provisions it is very likely their terms and policies may differ greatly from ours, therefore we encourage you to read the privacy policies or statements of the other websites you visit.
+          </p>
+          <p>
+            The fact that we link to a website is not an endorsement, authorization or representation of our affiliation with that third party, nor is it an endorsement of their privacy or information security policies or practices.
+          </p>
+        </section>
 
-        <div class="pt-8 border-t border-gray-200">
-          <a href="/" class="text-[#c81429] font-bold hover:underline flex items-center gap-2 text-sm uppercase tracking-wider">
-            ← Return to Homepage
-          </a>
-        </div>
+        <section class="space-y-3">
+          <h2 class="font-serif text-xl font-bold text-[#141414]">Changes to our privacy policy</h2>
+          <p>
+            We may update our privacy policy from time to time and whenever we decide to change our privacy policy, we will post those changes on this page. These changes are effective immediately, after they are posted on this page. Thus, we advise you to review this page periodically for any changes.
+          </p>
+          <p>
+            However, please be assured that if the privacy policy changes in the future, we will not use the personal information you have submitted to us under this privacy policy in a manner that is materially inconsistent with this privacy policy, without your prior consent.
+          </p>
+          <p class="text-sm text-gray-500">
+            This policy was last modified on December, 2026.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="font-serif text-xl font-bold text-[#141414]">Online privacy policy only</h2>
+          <p>
+            This online privacy policy applies only to information collected through our website and not to information collected offline.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="font-serif text-xl font-bold text-[#141414]">Your consent</h2>
+          <p>
+            By using our site, you consent to our website privacy policy.
+          </p>
+        </section>
       </div>
 
     </div>
   </main>
 
   <Footer />
+  <EnquiryModal />
   <MobileStickyBar />
   <FloatingWhatsApp />
 </Layout>

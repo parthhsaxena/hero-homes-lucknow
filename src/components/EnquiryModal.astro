@@ -56,6 +56,8 @@
           <input 
             type="tel" 
             name="phone" 
+            inputmode="numeric"
+            maxlength="10"
             placeholder="Enter 10-digit mobile number" 
             required 
             pattern="[0-9]{10}"
@@ -101,12 +103,14 @@
     enquiryModal?.classList.add('hidden');
   }
 
-  // Make the form open first when the user opens the website
+  // Make the form open first when the user opens the website homepage
   window.addEventListener('DOMContentLoaded', () => {
-    // Show popup shortly after page loads
-    setTimeout(() => {
-      openModal("Initial Page Open - Pre-Launch Registration");
-    }, 400);
+    const isHomePage = window.location.pathname === '/' || window.location.pathname === '';
+    if (isHomePage) {
+      setTimeout(() => {
+        openModal("Initial Page Open - Pre-Launch Registration");
+      }, 400);
+    }
   });
 
   // Manual triggers from buttons
