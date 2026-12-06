@@ -118,9 +118,20 @@ export function initFormHandlers() {
       // Collect URL search params (UTM tracking)
       const urlParams = new URLSearchParams(window.location.search);
       const payload = {
-        timestamp: new Date().toISOString(),
+        timestamp: new Date().toLocaleString('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true,
+        }),
         name,
         phone: cleanPhone,
+        mobile: cleanPhone,
+        project: 'hero-homes-lucknow',
         formType,
         leadIntent,
         pageUrl: window.location.href,
